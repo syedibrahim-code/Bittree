@@ -1,4 +1,4 @@
-"use client"
+  "use client"
 import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -10,7 +10,7 @@ const Navbar = () => {
   return (<>
    {showNavbar && <div className="flex h-20 w-[90%] mx-auto bg-white rounded-full fixed top-10 left-4 right-4">
         <div className="flex h-full justify-around rounded-full  w-1/2">
-           <div className="flex h-full items-center"><Link href={'/'}><img alt="Linktree" width="118" height="28" decoding="async" data-nimg="1" className="" src="/linktree.svg" style={{color: "transparent"}}></img></Link></div>
+           <div className="flex h-full items-center"><Link href={'/'}><span className='text-3xl font-bold text-[#20223a]'>Bittree</span></Link></div>
         <div className="flex items-center">
             <ul className='flex gap-4 font-semibold text-slate-950'>
                 <li className='rounded-lg hover:bg-[#eff0ec] py-2 px-3 cursor-pointer transition-all duration-200'>Products</li>
