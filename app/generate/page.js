@@ -55,9 +55,7 @@ const data = {
       },
       body: JSON.stringify(data),
     });
-
     const result = await res.json();
-
     if (result.success) {
       toast.success(result.message, {
         style: {
