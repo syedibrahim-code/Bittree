@@ -33,6 +33,14 @@ const item = {
     y: 0,
   },
 };
+const navLinks = [
+  { name: "Products", href: "/" },
+  { name: "Templates", href: "/" },
+  { name: "Pricing", href: "/" },
+  { name: "Marketplace", href: "/" },
+  { name: "Learn", href: "/" },
+  { name: "Create", href: "/generate" }, // Your create page
+];
 
   return (<>
    {showNavbar && <motion.nav
@@ -79,9 +87,9 @@ const item = {
   animate="show"
   className="flex gap-4 font-semibold text-slate-950"
 >
-  {["Products", "Templates", "Pricing", "Marketplace","Learn","Create"].map((link) => (
-    <motion.li className='rounded-lg hover:bg-[#eff0ec] py-2 px-3 cursor-pointer transition-all duration-200' key={link} variants={item} >
-      {link}
+  {navLinks.map((link) => (
+    <motion.li key={link.name} className='rounded-lg hover:bg-[#eff0ec] py-2 px-3 cursor-pointer transition-all duration-200' variants={item} >
+      <Link href={link.href}>{link.name}</Link>
     </motion.li>
   ))}
 </motion.ul>
