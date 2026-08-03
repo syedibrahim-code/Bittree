@@ -56,6 +56,7 @@ function GenerateContent() {
       });
       const result = await res.json();
       if (result.success) {
+        localStorage.setItem("handle", handle.trim().toLowerCase());
         toast.success(result.message, {
           style: {
             background: "#fbf6ef",
