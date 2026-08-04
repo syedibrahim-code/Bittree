@@ -8,7 +8,6 @@ export default async function Page({params}) {
     const db = client.db("Bittree");
     const collection = db.collection("links")
     const item = await collection.findOne({handle})
-    console.log(item);
     // if(!item){
     //     notFound();
     // }

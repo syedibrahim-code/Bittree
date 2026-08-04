@@ -21,8 +21,10 @@ const Navbar = () => {
 
   const handleDashboardClick = (e) => {
     e.preventDefault();
-    if (userhandle) {
-      router.push(`/${userhandle}`);
+    const handle = localStorage.getItem("handle") || userhandle;
+    if (handle) {
+      setuserhandle(handle);
+      router.push(`/${handle}`);
     } else {
       router.push("/generate");
     }
@@ -112,9 +114,10 @@ const Navbar = () => {
                     key={link.name}
                     className='rounded-lg hover:bg-[#eff0ec] py-2 px-3 cursor-pointer transition-all duration-200'
                     variants={item}
+                    onClick={link.onClick ? link.onClick : undefined}
                   >
                     {link.onClick ? (
-                      <span onClick={link.onClick} className="select-none">
+                      <span className="select-none block w-full h-full">
                         {link.name}
                       </span>
                     ) : (
